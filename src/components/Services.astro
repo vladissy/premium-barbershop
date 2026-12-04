@@ -1,0 +1,217 @@
+---
+import { ServiceIcons, CheckIcon, ArrowRightIcon } from './Icons.tsx';
+
+interface Props {}
+
+const services = [
+  {
+    id: 'haircut',
+    icon: 'scissors',
+    title: 'Классическая стрижка',
+    description: 'Стрижка ножницами и машинкой с учётом анатомии головы и структуры волос. Включает мытьё головы, массаж и укладку.',
+    price: 'от 350 MDL',
+    duration: '40 мин',
+    popular: true,
+    features: ['Консультация', 'Мытьё головы', 'Массаж головы', 'Укладка', 'Напиток']
+  },
+  {
+    id: 'beard',
+    icon: 'beard',
+    title: 'Уход за бородой',
+    description: 'Формирование бороды ножницами и триммером, бритьё контуров опасной бритвой, нанесение масел и бальзамов.',
+    price: 'от 250 MDL',
+    duration: '30 мин',
+    popular: false,
+    features: ['Формирование', 'Бритьё контуров', 'Горячее полотенце', 'Масло для бороды', 'Бальзам']
+  },
+  {
+    id: 'shave',
+    icon: 'razor',
+    title: 'Классическое бритьё',
+    description: 'Традиционное бритьё опасной бритвой с предварительным парением, горячими полотенцами и послебритвенным уходом.',
+    price: 'от 300 MDL',
+    duration: '35 мин',
+    popular: true,
+    features: ['Парение кожи', 'Горячие полотенца', 'Бритва', 'Послебритвенный бальзам', 'Массаж лица']
+  },
+  {
+    id: 'complex',
+    icon: 'crown',
+    title: 'Комплекс «Джентльмен»',
+    description: 'Стрижка головы + формирование бороды + классическое бритьё + полный уход за кожей лица и головы.',
+    price: 'от 700 MDL',
+    duration: '90 мин',
+    popular: true,
+    features: ['Полный комплекс', 'Премиум средства', 'Расширенный массаж', 'Напиток на выбор', 'Подарочный набор']
+  },
+  {
+    id: 'camouflage',
+    icon: 'paintbrush',
+    title: 'Маскировка седины',
+    description: 'Естественное тонирование седых волос профессиональными средствами. Результат держится до 6 недель.',
+    price: 'от 200 MDL',
+    duration: '25 мин',
+    popular: false,
+    features: ['Профессиональная краска', 'Естественный эффект', 'До 6 недель', 'Уходовые средства', 'Консультация']
+  },
+  {
+    id: 'kid',
+    icon: 'child',
+    title: 'Детская стрижка (до 12 лет)',
+    description: 'Стрижка для мальчиков в игровой форме. Специальное кресло-машинка, мультфильмы, награды за смелость.',
+    price: 'от 200 MDL',
+    duration: '30 мин',
+    popular: false,
+    features: ['Кресло-машинка', 'Мультфильмы', 'Сертификат смелости', 'Леденец', 'Фото в подарок']
+  }
+];
+---
+
+<section id="services" class="section relative" aria-labelledby="services-title">
+  <!-- Background -->
+  <div class="absolute inset-0 bg-gradient-radial" aria-hidden="true"></div>
+  <div class="absolute inset-0 opacity-[0.02] pointer-events-none" aria-hidden="true" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22/%3E%3C/svg%3E');"></div>
+
+  <div class="container relative z-10">
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16 animate-on-scroll">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-[var(--accent-gold)]/10 border border-[var(--accent-gold)]/20 text-[var(--accent-gold)] text-sm font-medium uppercase tracking-wider mb-4">Услуги</span>
+      <h2 id="services-title" class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-[var(--fg-primary)] mb-4">
+        Всё для вашего <span class="text-gradient-gold">идеального образа</span>
+      </h2>
+      <p class="text-lg text-[var(--fg-secondary)]">
+        Каждая услуга — это ритуал. Мы используем только профессиональные косметические средства
+        премиум-класса и стерильные инструменты.
+      </p>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" role="list">
+      {services.map((service, index) => (
+        <article
+          class="card group relative overflow-hidden animate-on-scroll"
+          style={`animation-delay: ${(index + 1) * 100}ms`}
+          role="listitem"
+        >
+          <!-- Popular Badge -->
+          {service.popular && (
+            <div class="absolute top-4 right-4 z-10">
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-[var(--accent-gold)] to-[var(--accent-gold-light)] text-[var(--bg-primary)] text-xs font-bold uppercase tracking-wider">
+                Популярно
+              </span>
+            </div>
+          )}
+
+          <!-- Icon Background -->
+          <div class="absolute top-6 right-6 w-24 h-24 opacity-5 group-hover:opacity-10 transition-opacity duration-500" aria-hidden="true">
+            <div class="w-full h-full text-[var(--accent-gold)]">{ServiceIcons[service.icon as keyof typeof ServiceIcons]}</div>
+          </div>
+
+          <div class="p-6 md:p-8 relative z-10">
+            <!-- Icon -->
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-[var(--accent-gold)]/10 text-[var(--accent-gold)] mb-6 group-hover:bg-[var(--accent-gold)] group-hover:text-[var(--bg-primary)] transition-all duration-300">
+              {ServiceIcons[service.icon as keyof typeof ServiceIcons]}
+            </div>
+
+            <!-- Title -->
+            <h3 class="font-display font-bold text-xl mb-3 text-[var(--fg-primary)] group-hover:text-[var(--accent-gold)] transition-colors duration-300">
+              {service.title}
+            </h3>
+
+            <!-- Description -->
+            <p class="text-[var(--fg-secondary)] mb-6 leading-relaxed">
+              {service.description}
+            </p>
+
+            <!-- Features -->
+            <ul class="space-y-3 mb-6" aria-label="Что включено">
+              {service.features.map((feature, i) => (
+                <li class="flex items-start gap-3 text-sm text-[var(--fg-secondary)]" style={{ animationDelay: `${i * 50}ms` }}>
+                  {CheckIcon}
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+
+            <!-- Price & Duration -->
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-4 border-t border-[var(--border-subtle)]">
+              <div>
+                <span class="font-display font-bold text-2xl text-[var(--fg-primary)]">{service.price}</span>
+                <span class="text-[var(--fg-muted)] ml-2">/ {service.duration}</span>
+              </div>
+              <a
+                href="#booking"
+                class="btn btn-outline text-sm px-5 py-2 w-full sm:w-auto group-hover:bg-[var(--accent-gold)] group-hover:text-[var(--bg-primary)] transition-all duration-300"
+              >
+                Записаться
+                {ArrowRightIcon}
+              </a>
+            </div>
+          </div>
+
+          <!-- Hover Shine Effect -->
+          <div class="absolute inset-0 bg-gradient-to-r from-transparent via-[var(--accent-gold)]/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 pointer-events-none" aria-hidden="true"></div>
+        </article>
+      ))}
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center mt-16 animate-on-scroll" style="animation-delay: 600ms;">
+      <a href="#booking" class="btn btn-primary px-10 py-3.5 text-base inline-flex items-center gap-3">
+        Записаться на услугу
+        {ArrowRightIcon}
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Intersection Observer for scroll animations
+  document.addEventListener('DOMContentLoaded', () => {
+    const animatedElements = document.querySelectorAll('.animate-on-scroll');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    animatedElements.forEach(el => observer.observe(el));
+  });
+
+  // GSAP Animations
+  if (typeof gsap !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Stagger cards animation
+    gsap.from('.card', {
+      y: 60,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.1,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '#services',
+        start: 'top 80%',
+        end: 'bottom 20%',
+        toggleActions: 'play none none reverse'
+      }
+    });
+
+    // Icon hover effect enhancement
+    document.querySelectorAll('.card').forEach(card => {
+      const icon = card.querySelector('.inline-flex.items-center.justify-center.w-14');
+      if (icon) {
+        card.addEventListener('mouseenter', () => {
+          gsap.to(icon, { scale: 1.1, rotation: 5, duration: 0.3, ease: 'back.out(1.7)' });
+        });
+        card.addEventListener('mouseleave', () => {
+          gsap.to(icon, { scale: 1, rotation: 0, duration: 0.3, ease: 'power2.out' });
+        });
+      }
+    });
+  }
+</script>

@@ -1,0 +1,169 @@
+---
+interface Props {}
+---
+
+<section id="about" class="section relative" aria-labelledby="about-title">
+  <!-- Background -->
+  <div class="absolute inset-0 bg-gradient-radial" aria-hidden="true"></div>
+  <div class="absolute inset-0 opacity-[0.02] pointer-events-none" aria-hidden="true" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22/%3E%3C/svg%3E');"></div>
+
+  <!-- Decorative Gold Line -->
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-px h-48 bg-gradient-to-b from-[var(--accent-gold)] to-transparent opacity-30" aria-hidden="true"></div>
+
+  <div class="container relative z-10">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <!-- Image Side -->
+      <div class="relative animate-on-scroll">
+        <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[var(--bg-tertiary)]">
+          <div
+            class="absolute inset-0 bg-cover bg-center"
+            style="background-image: url('/images/about-shop.jpg');"
+            aria-hidden="true"
+          ></div>
+          <div class="absolute inset-0 bg-gradient-to-br from-[var(--accent-gold)]/10 via-transparent to-[var(--accent-gold-dark)]/10" aria-hidden="true"></div>
+
+          <!-- Floating Card -->
+          <div class="absolute bottom-6 left-6 right-6 md:bottom-8 md:left-8 md:right-8 glass-dark p-6 rounded-xl transform transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_20px_40px_-20px_rgba(212,165,13,0.3)]">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-[var(--accent-gold)]/20 flex items-center justify-center">
+                <svg class="w-6 h-6 text-[var(--accent-gold)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-display font-bold text-xl text-[var(--fg-primary)]">Топ-3</p>
+                <p class="text-sm text-[var(--fg-secondary)]">барбершопа Кишинёва 2024</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decorative Elements -->
+        <div class="absolute -top-4 -right-4 w-32 h-32 border-2 border-[var(--accent-gold)]/30 rounded-full opacity-50" aria-hidden="true"></div>
+        <div class="absolute bottom-4 -left-4 w-24 h-24 border border-[var(--accent-gold)]/20 rotate-45 opacity-30" aria-hidden="true"></div>
+      </div>
+
+      <!-- Content Side -->
+      <div class="animate-on-scroll" style="animation-delay: 200ms;">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-[var(--accent-gold)]/10 border border-[var(--accent-gold)]/20 text-[var(--accent-gold)] text-sm font-medium uppercase tracking-wider mb-6">О нас</span>
+        <h2 id="about-title" class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-[var(--fg-primary)] mb-6">
+          Больше, чем просто <span class="text-gradient-gold">стрижка</span>
+        </h2>
+        <div class="space-y-4 text-lg text-[var(--fg-secondary)] mb-8">
+          <p>
+            PREMIUM BARBERSHOP — это пространство, где традиции классического барберства встречаются
+            с современным подходом к мужскому уходу. Мы создали место, куда мужчины приходят не только
+            за стрижкой, но и за атмосферой, качественным отдыхом и экспертным советом.
+          </p>
+          <p>
+            Наша философия — в деталях. От выбранных вручную косметических средств премиум-класса
+            до индивидуального подхода к каждому клиенту. Мы не режем волосы — мы создаём стиль,
+            который подчёркивает вашу индивидуальность.
+          </p>
+        </div>
+
+        <!-- Values -->
+        <div class="grid grid-cols-2 gap-4 mb-8">
+          {[
+            { icon: 'gem', title: 'Премиум средства', desc: 'Только профессиональная косметика' },
+            { icon: 'shield', title: 'Стерильность', desc: 'Автоклавирование инструментов' },
+            { icon: 'coffee', title: 'Бар', desc: 'Виски, кофе, крафтовое пиво' },
+            { icon: 'wifi', title: 'Wi-Fi & TV', desc: 'Спорт, новости, фильмы' }
+          ].map((value, i) => (
+            <div
+              class="flex gap-4 p-4 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/50 transition-all duration-300 animate-on-scroll"
+              style={{ animationDelay: `${300 + i * 100}ms` }}
+            >
+              <div class="w-10 h-10 flex-shrink-0 rounded-lg bg-[var(--accent-gold)]/10 flex items-center justify-center text-[var(--accent-gold)]">
+                {(() => {
+                  switch (value.icon) {
+                    case 'gem':
+                      return <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>;
+                    case 'shield':
+                      return <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>;
+                    case 'coffee':
+                      return <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" /></svg>;
+                    case 'wifi':
+                      return <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" /></svg>;
+                  }
+                })()}
+              </div>
+              <div>
+                <p class="font-medium text-[var(--fg-primary)]">{value.title}</p>
+                <p class="text-sm text-[var(--fg-muted)]">{value.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- CTA -->
+        <div class="flex flex-col sm:flex-row gap-4 animate-on-scroll" style="animation-delay: 700ms;">
+          <a href="#booking" class="btn btn-primary px-8 py-3 text-center">Записаться</a>
+          <a href="#contact" class="btn btn-secondary px-8 py-3 text-center">Как нас найти</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Intersection Observer for scroll animations
+  document.addEventListener('DOMContentLoaded', () => {
+    const animatedElements = document.querySelectorAll('.animate-on-scroll');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    animatedElements.forEach(el => observer.observe(el));
+  });
+
+  // GSAP Animations
+  if (typeof gsap !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Parallax on about image
+    gsap.to('#about .aspect-\\[4\\/3\\]', {
+      yPercent: 20,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#about',
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: 1
+      }
+    });
+
+    // Floating card animation
+    gsap.from('#about .glass-dark', {
+      y: 50,
+      opacity: 0,
+      duration: 1,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '#about',
+        start: 'top 80%',
+        toggleActions: 'play none none reverse'
+      }
+    });
+
+    // Value cards stagger
+    gsap.from('#about .grid.grid-cols-2 > div', {
+      y: 30,
+      opacity: 0,
+      duration: 0.6,
+      stagger: 0.1,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '#about .grid.grid-cols-2',
+        start: 'top 85%',
+        toggleActions: 'play none none reverse'
+      }
+    });
+  }
+</script>

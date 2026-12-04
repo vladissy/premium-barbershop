@@ -1,0 +1,78 @@
+{
+  "name": "PREMIUM BARBERSHOP",
+  "short_name": "PREMIUM BARBER",
+  "description": "Топовый барбершоп в Кишинёве. Классические стрижки, бритьё опасной бритвой, уход за бородой.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#d4a50d",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon-72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["lifestyle", "beauty"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Записаться",
+      "short_name": "Запись",
+      "description": "Записаться на стрижку онлайн",
+      "url": "/#booking",
+      "icons": [{ "src": "/icons/booking.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Услуги",
+      "short_name": "Услуги",
+      "description": "Посмотреть все услуги и цены",
+      "url": "/#services",
+      "icons": [{ "src": "/icons/services.png", "sizes": "192x192" }]
+    }
+  ]
+}

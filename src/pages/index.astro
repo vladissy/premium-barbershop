@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import Barbers from '../components/Barbers.astro';
+import About from '../components/About.astro';
+import Booking from '../components/Booking.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="PREMIUM BARBERSHOP — Топовый барбершоп в Кишинёве" description="Классические стрижки, бритьё опасной бритвой, уход за бородой. Мастера с опытом 10+ лет. Запись онлайн за 30 секунд.">
+  <Header />
+  <main id="main-content">
+    <Hero />
+    <Services />
+    <Barbers />
+    <About />
+    <Booking />
+    <Contact />
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  // Global smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+
+      const target = document.querySelector(targetId);
+      if (target) {
+        e.preventDefault();
+        const headerOffset = 80;
+        const elementPosition = target.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.scrollY - headerOffset;
+
+        if (window.lenis) {
+          window.lenis.scrollTo(offsetPosition, { duration: 1.2 });
+        } else {
+          window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+        }
+
+        // Update URL without scrolling
+        history.pushState(null, '', targetId);
+      }
+    });
+  });
+
+  // Initialize ScrollTrigger refresh on load
+  window.addEventListener('load', () => {
+    if (typeof ScrollTrigger !== 'undefined') {
+      ScrollTrigger.refresh();
+    }
+  });
+</script>

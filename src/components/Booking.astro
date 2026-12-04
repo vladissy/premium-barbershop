@@ -1,0 +1,365 @@
+---
+interface Props {}
+---
+
+<section id="booking" class="section relative" aria-labelledby="booking-title">
+  <!-- Background -->
+  <div class="absolute inset-0 bg-gradient-radial" aria-hidden="true"></div>
+  <div class="absolute inset-0 opacity-[0.02] pointer-events-none" aria-hidden="true" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22/%3E%3C/svg%3E');"></div>
+
+  <!-- Gold Accent Lines -->
+  <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)] to-transparent opacity-50" aria-hidden="true"></div>
+  <div class="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)] to-transparent opacity-50" aria-hidden="true"></div>
+
+  <div class="container relative z-10">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+      <!-- Info Side -->
+      <div class="animate-on-scroll">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-[var(--accent-gold)]/10 border border-[var(--accent-gold)]/20 text-[var(--accent-gold)] text-sm font-medium uppercase tracking-wider mb-6">Запись</span>
+        <h2 id="booking-title" class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-[var(--fg-primary)] mb-6">
+          Запишитесь <span class="text-gradient-gold">онлайн</span>
+        </h2>
+        <p class="text-lg text-[var(--fg-secondary)] mb-8">
+          Выберите удобное время, мастера и услугу. Мы подтвердим запись в течение 15 минут
+          через WhatsApp или звонок.
+        </p>
+
+        <!-- Benefits -->
+        <div class="space-y-4 mb-8">
+          {[
+            { icon: 'clock', title: 'Удобное время', desc: 'Работаем с 10:00 до 22:00 без выходных' },
+            { icon: 'check', title: 'Мгновенное подтверждение', desc: 'Подтверждаем запись за 15 минут' },
+            { icon: 'bell', title: 'Напоминания', desc: 'SMS и WhatsApp за день и за час' },
+            { icon: 'calendar', title: 'Легкая перенос', desc: 'Меняйте время в 2 клика' }
+          ].map((benefit, i) => (
+            <div
+              class="flex gap-4 p-4 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/50 transition-all duration-300 animate-on-scroll"
+              style={{ animationDelay: `${i * 100}ms` }}
+            >
+              <div class="w-10 h-10 flex-shrink-0 rounded-lg bg-[var(--accent-gold)]/10 flex items-center justify-center text-[var(--accent-gold)]">
+                {(() => {
+                  switch (benefit.icon) {
+                    case 'clock':
+                      return <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>;
+                    case 'check':
+                      return <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>;
+                    case 'bell':
+                      return <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.857 17.082a63.858 63.858 0 012.83-1.865.853.853 0 00.678-.974c-.23-.575-.743-1.107-1.435-1.463a64.376 64.376 0 01-4.146-4.158 24.16 24.16 0 01-.414-1.01.853.853 0 00-.974-.678 64.38 64.38 0 01-4.158 4.147 24.161 24.161 0 01-1.01.413.853.853 0 00-.678.974c-.575.23-1.107.742-1.463 1.435a64.38 64.38 0 014.147 4.146 24.161 24.161 0 011.01.413.853.853 0 00.974.678z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>;
+                    case 'calendar':
+                      return <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>;
+                  }
+                })()}
+              </div>
+              <div>
+                <p class="font-medium text-[var(--fg-primary)]">{benefit.title}</p>
+                <p class="text-sm text-[var(--fg-muted)]">{benefit.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Contact Info -->
+        <div class="grid grid-cols-2 gap-4">
+          <a href="tel:+37360000000" class="flex items-center gap-3 p-4 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/50 hover:bg-[var(--accent-gold)]/5 transition-all duration-300">
+            <div class="w-10 h-10 rounded-lg bg-[var(--accent-gold)]/10 flex items-center justify-center text-[var(--accent-gold)]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm text-[var(--fg-muted)]">Звоните нам</p>
+              <p class="font-medium text-[var(--fg-primary)]">+373 60 000 000</p>
+            </div>
+          </a>
+          <a href="https://wa.me/37360000000" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-4 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)]/50 hover:bg-[var(--accent-gold)]/5 transition-all duration-300">
+            <div class="w-10 h-10 rounded-lg bg-[var(--accent-gold)]/10 flex items-center justify-center text-[var(--accent-gold)]">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.48-1.653-1.653-.173-.173-.347-.347-.52-.52-.173-.172-.347-.347-.52-.52-.173-.173-.347-.347-.52-.52-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.48-1.653-1.653-.173-.173-.347-.347-.52-.52-.173-.172-.347-.347-.52-.52-.173-.173-.347-.347-.52-.52-.173-.173-.347-.347-.52-.52-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.48-1.653-1.653-.173-.173-.347-.347-.52-.52-.173-.172-.347-.347-.52-.52-.173-.173-.347-.347-.52-.52-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.48-1.653-1.653-.173-.173-.347-.347-.52-.52-.173-.172-.347-.347-.52-.52-.173-.173-.347-.347-.52-.52" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm text-[var(--fg-muted)]">Напишите в WhatsApp</p>
+              <p class="font-medium text-[var(--fg-primary)]">Мгновенный ответ</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Booking Form -->
+      <div class="animate-on-scroll" style="animation-delay: 200ms;">
+        <div class="card p-6 md:p-8">
+          <form id="booking-form" class="space-y-6" novalidate>
+            <div class="grid sm:grid-cols-2 gap-6">
+              <div>
+                <label for="service" class="label">Услуга *</label>
+                <select id="service" name="service" class="input-field" required>
+                  <option value="">Выберите услугу</option>
+                  <option value="haircut">Классическая стрижка — от 350 MDL</option>
+                  <option value="beard">Уход за бородой — от 250 MDL</option>
+                  <option value="shave">Классическое бритьё — от 300 MDL</option>
+                  <option value="complex">Комплекс «Джентльмен» — от 700 MDL</option>
+                  <option value="camouflage">Маскировка седины — от 200 MDL</option>
+                  <option value="kid">Детская стрижка — от 200 MDL</option>
+                </select>
+              </div>
+              <div>
+                <label for="barber" class="label">Мастер</label>
+                <select id="barber" name="barber" class="input-field">
+                  <option value="">Любой свободный</option>
+                  <option value="alex">Александр Волошин (Старший барбер)</option>
+                  <option value="dmitry">Дмитрий Коваль (Топ-барбер)</option>
+                  <option value="maxim">Максим Буре (Барбер-стилист)</option>
+                  <option value="ivan">Иван Петриков (Барбер)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-6">
+              <div>
+                <label for="date" class="label">Дата *</label>
+                <input type="date" id="date" name="date" class="input-field" required min={new Date().toISOString().split('T')[0]}>
+              </div>
+              <div>
+                <label for="time" class="label">Время *</label>
+                <select id="time" name="time" class="input-field" required>
+                  <option value="">Сначала выберите дату</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-6">
+              <div>
+                <label for="name" class="label">Ваше имя *</label>
+                <input type="text" id="name" name="name" class="input-field" placeholder="Иван" required autocomplete="name">
+              </div>
+              <div>
+                <label for="phone" class="label">Телефон *</label>
+                <input type="tel" id="phone" name="phone" class="input-field" placeholder="+373 60 000 000" required autocomplete="tel" pattern="^\+373\s?\d{2}\s?\d{3}\s?\d{3}$">
+              </div>
+            </div>
+
+            <div>
+              <label for="notes" class="label">Пожелания (необязательно)</label>
+              <textarea id="notes" name="notes" class="input-field" rows="3" placeholder="Например: хочу фейд 0.5, оставить длину сверху 5 см..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-full py-3.5 text-base">
+              <span class="btn-text">Записаться</span>
+              <span class="btn-loading hidden flex items-center gap-2">
+                <svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Отправка...
+              </span>
+            </button>
+
+            <p class="text-xs text-[var(--fg-muted)] text-center">
+              Нажимая кнопку, вы соглашаетесь с <a href="#privacy" class="text-[var(--accent-gold)] hover:underline">политикой конфиденциальности</a>
+            </p>
+          </form>
+
+          <!-- Success Message -->
+          <div id="booking-success" class="hidden text-center py-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[var(--accent-gold)]/10 text-[var(--accent-gold)] mb-6">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-[var(--fg-primary)] mb-2">Заявка принята!</h3>
+            <p class="text-[var(--fg-secondary)] mb-6">Мы свяжемся с вами в течение 15 минут для подтверждения записи.</p>
+            <button type="button" id="book-another" class="btn btn-outline">Записаться ещё раз</button>
+          </div>
+
+          <!-- Error Message -->
+          <div id="booking-error" class="hidden text-center py-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-red-500/10 text-red-500 mb-6">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-[var(--fg-primary)] mb-2">Ошибка отправки</h3>
+            <p class="text-[var(--fg-secondary)] mb-6">Попробуйте ещё раз или свяжитесь с нами по телефону.</p>
+            <button type="button" id="retry-booking" class="btn btn-primary">Попробовать снова</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Intersection Observer for scroll animations
+  document.addEventListener('DOMContentLoaded', () => {
+    const animatedElements = document.querySelectorAll('.animate-on-scroll');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    animatedElements.forEach(el => observer.observe(el));
+  });
+
+  // Time slots generation
+  const timeSelect = document.getElementById('time');
+  const dateInput = document.getElementById('date');
+
+  function generateTimeSlots() {
+    const slots = [];
+    for (let hour = 10; hour <= 21; hour++) {
+      for (let min = 0; min < 60; min += 30) {
+        const time = `${hour.toString().padStart(2, '0')}:${min.toString().padStart(2, '0')}`;
+        slots.push(time);
+      }
+    }
+    return slots;
+  }
+
+  dateInput?.addEventListener('change', () => {
+    if (timeSelect) {
+      const slots = generateTimeSlots();
+      timeSelect.innerHTML = '<option value="">Выберите время</option>';
+      slots.forEach(slot => {
+        const option = document.createElement('option');
+        option.value = slot;
+        option.textContent = slot;
+        timeSelect.appendChild(option);
+      });
+    }
+  });
+
+  // Phone mask
+  const phoneInput = document.getElementById('phone');
+  phoneInput?.addEventListener('input', (e) => {
+    let value = e.target.value.replace(/\D/g, '');
+    if (value.startsWith('373')) {
+      value = value.slice(3);
+    }
+    if (value.length > 0) {
+      value = '+373 ' + value;
+    }
+    if (value.length > 4) {
+      value = value.slice(0, 5) + ' ' + value.slice(5);
+    }
+    if (value.length > 9) {
+      value = value.slice(0, 10) + ' ' + value.slice(10);
+    }
+    if (value.length > 14) {
+      value = value.slice(0, 15) + ' ' + value.slice(15);
+    }
+    e.target.value = value.slice(0, 18);
+  });
+
+  // Form submission
+  const form = document.getElementById('booking-form');
+  const successDiv = document.getElementById('booking-success');
+  const errorDiv = document.getElementById('booking-error');
+  const submitBtn = form?.querySelector('button[type="submit"]');
+  const btnText = submitBtn?.querySelector('.btn-text');
+  const btnLoading = submitBtn?.querySelector('.btn-loading');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Validate
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData);
+
+    if (!data.service || !data.date || !data.time || !data.name || !data.phone) {
+      showError('Пожалуйста, заполните все обязательные поля');
+      return;
+    }
+
+    // Show loading
+    submitBtn?.setAttribute('disabled', 'true');
+    btnText?.classList.add('hidden');
+    btnLoading?.classList.remove('hidden');
+
+    try {
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 1500));
+
+      // In production, send to your backend:
+      // const response = await fetch('/api/booking', {
+      //   method: 'POST',
+      //   headers: { 'Content-Type': 'application/json' },
+      //   body: JSON.stringify(data)
+      // });
+
+      // Show success
+      form.classList.add('hidden');
+      errorDiv?.classList.add('hidden');
+      successDiv?.classList.remove('hidden');
+
+      // Track conversion (if you have analytics)
+      if (typeof gtag !== 'undefined') {
+        gtag('event', 'booking_submit', { service: data.service, barber: data.barber });
+      }
+    } catch (err) {
+      showError('Ошибка при отправке. Попробуйте ещё раз.');
+    } finally {
+      submitBtn?.removeAttribute('disabled');
+      btnText?.classList.remove('hidden');
+      btnLoading?.classList.add('hidden');
+    }
+  });
+
+  function showError(message) {
+    form?.classList.add('hidden');
+    successDiv?.classList.add('hidden');
+    errorDiv?.classList.remove('hidden');
+    const errorP = errorDiv?.querySelector('p');
+    if (errorP) errorP.textContent = message;
+  }
+
+  // Reset form
+  document.getElementById('book-another')?.addEventListener('click', () => {
+    form?.reset();
+    form?.classList.remove('hidden');
+    successDiv?.classList.add('hidden');
+    timeSelect.innerHTML = '<option value="">Сначала выберите дату</option>';
+  });
+
+  document.getElementById('retry-booking')?.addEventListener('click', () => {
+    form?.classList.remove('hidden');
+    errorDiv?.classList.add('hidden');
+  });
+
+  // GSAP Animations
+  if (typeof gsap !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Form elements stagger
+    gsap.from('#booking-form > div', {
+      y: 30,
+      opacity: 0,
+      duration: 0.5,
+      stagger: 0.08,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '#booking .card',
+        start: 'top 85%',
+        toggleActions: 'play none none reverse'
+      }
+    });
+
+    // Benefits stagger
+    gsap.from('#booking .space-y-4 > div', {
+      x: -30,
+      opacity: 0,
+      duration: 0.5,
+      stagger: 0.1,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '#booking .space-y-4',
+        start: 'top 85%',
+        toggleActions: 'play none none reverse'
+      }
+    });
+  }
+</script>

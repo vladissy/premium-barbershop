@@ -1,0 +1,14 @@
+# PREMIUM BARBERSHOP - Robots.txt
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://premiumbarber.md/sitemap.xml
+
+# Disallow private/admin areas
+Disallow: /api/
+Disallow: /_astro/
+Disallow: /*.json$
+
+# Crawl-delay for polite crawling
+Crawl-delay: 10

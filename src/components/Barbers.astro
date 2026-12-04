@@ -1,0 +1,240 @@
+---
+import StatIcon from './StatIcon.tsx';
+import { SocialIcons, BarberIcons, RatingIcon, BookingIcon } from './Icons.tsx';
+
+interface Props {}
+
+const barbers = [
+  {
+    id: 'alex',
+    name: 'Александр Волошин',
+    role: 'Старший барбер / Основатель',
+    experience: '12 лет',
+    specialty: 'Классические стрижки, бритьё опасной бритвой',
+    image: '/images/barber-alex.jpg',
+    instagram: 'https://instagram.com/alex_barber_md',
+    rating: 5.0,
+    reviews: 342,
+    bio: 'Основатель PREMIUM BARBERSHOP. Учился у лучших мастеров Европы. Специализируется на классических мужских стрижках и ритуале бритья опасной бритвой. Ментор для молодых мастеров.'
+  },
+  {
+    id: 'dmitry',
+    name: 'Дмитрий Коваль',
+    role: 'Топ-барбер',
+    experience: '10 лет',
+    specialty: 'Современные стрижки, фейды, дизайн бороды',
+    image: '/images/barber-dmitry.jpg',
+    instagram: 'https://instagram.com/dmitry_koval_barber',
+    rating: 4.9,
+    reviews: 287,
+    bio: 'Мастер современных техник стрижки. Эксперт по фейдам любого уровня сложности. Победитель международных чемпионатов по барберству. Ведёт блог о мужском уходе.'
+  },
+  {
+    id: 'maxim',
+    name: 'Максим Буре',
+    role: 'Барбер-стилист',
+    experience: '8 лет',
+    specialty: 'Творческие стрижки, камуфляж седины, уход за волосами',
+    image: '/images/barber-maxim.jpg',
+    instagram: 'https://instagram.com/maxim_bure_barber',
+    rating: 4.9,
+    reviews: 215,
+    bio: 'Специалист по цвету и текстуре волос. Мастер камуфляжа седины с натуральным эффектом. Сертифицированный трихолог. Помогает решить проблемы с волосами и кожей головы.'
+  },
+  {
+    id: 'ivan',
+    name: 'Иван Петриков',
+    role: 'Барбер',
+    experience: '6 лет',
+    specialty: 'Классика, детские стрижки, уход за кожей',
+    image: '/images/barber-ivan.jpg',
+    instagram: 'https://instagram.com/ivan_petrikov_barber',
+    rating: 4.8,
+    reviews: 178,
+    bio: 'Любимец маленьких клиентов и их пап. Мастер классических стрижек с ножницами. Отлично работает с проблемной кожей головы. Постоянно повышает квалификацию.'
+  }
+];
+
+const stats = [
+  { label: 'Средний опыт', value: '9 лет', icon: 'clock' as const },
+  { label: 'Чемпионаты', value: '12+', icon: 'trophy' as const },
+  { label: 'Курсов в год', value: '4+', icon: 'graduation' as const },
+  { label: 'Довольных клиентов', value: '5000+', icon: 'users' as const }
+];
+---
+
+<section id="barbers" class="section relative" aria-labelledby="barbers-title">
+  <!-- Background -->
+  <div class="absolute inset-0 bg-gradient-radial" aria-hidden="true"></div>
+  <div class="absolute inset-0 opacity-[0.02] pointer-events-none" aria-hidden="true" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22/%3E%3C/svg%3E');"></div>
+
+  <!-- Decorative Lines -->
+  <div class="absolute top-1/2 left-10 w-2 h-32 bg-gradient-to-b from-transparent via-[var(--accent-gold)] to-transparent opacity-20" aria-hidden="true"></div>
+  <div class="absolute top-1/2 right-10 w-2 h-32 bg-gradient-to-b from-transparent via-[var(--accent-gold)] to-transparent opacity-20" aria-hidden="true"></div>
+
+  <div class="container relative z-10">
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16 animate-on-scroll">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-[var(--accent-gold)]/10 border border-[var(--accent-gold)]/20 text-[var(--accent-gold)] text-sm font-medium uppercase tracking-wider mb-4">Мастера</span>
+      <h2 id="barbers-title" class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-[var(--fg-primary)] mb-4">
+        Мастера своего <span class="text-gradient-gold">дела</span>
+      </h2>
+      <p class="text-lg text-[var(--fg-secondary)]">
+        Наша команда — это профессионалы с опытом от 6 до 12 лет. Каждый мастер прошёл строгий отбор
+        и регулярно проходит обучение у мировых лидеров индустрии.
+      </p>
+    </div>
+
+    <!-- Barbers Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" role="list">
+      {barbers.map((barber, index) => (
+        <article
+          class="card group relative overflow-hidden animate-on-scroll"
+          style={`animation-delay: ${(index + 1) * 100}ms`}
+          role="listitem"
+        >
+          <!-- Image Wrapper -->
+          <div class="relative aspect-[3/4] overflow-hidden bg-[var(--bg-tertiary)]">
+            <div
+              class="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-110"
+              style={`background-image: url(${barber.image})`}
+              aria-hidden="true"
+            ></div>
+
+            <!-- Fallback for missing images -->
+            <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[var(--accent-gold)]/20 to-[var(--accent-gold-dark)]/20" aria-hidden="true">
+              <div class="text-center p-6">
+                <div class="w-20 h-20 mx-auto mb-4 rounded-full border-2 border-[var(--accent-gold)]/50 flex items-center justify-center">
+                  {BarberIcons[barber.id as keyof typeof BarberIcons] || BarberIcons.scissors}
+                </div>
+                <p class="text-[var(--fg-muted)] text-sm">Фото мастера</p>
+              </div>
+            </div>
+
+            <!-- Social Overlay -->
+            <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-[var(--bg-primary)]/95 to-transparent transform translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out flex items-center justify-center gap-4">
+              <a
+                href={barber.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-10 h-10 rounded-full bg-[var(--bg-secondary)]/80 border border-[var(--border-subtle)] flex items-center justify-center text-[var(--fg-secondary)] hover:text-[var(--accent-gold)] hover:border-[var(--accent-gold)] transition-all duration-300 backdrop-blur-sm"
+                aria-label={`Instagram ${barber.name}`}
+              >
+                {SocialIcons.instagram}
+              </a>
+              <a
+                href="#booking"
+                class="w-10 h-10 rounded-full bg-[var(--accent-gold)]/90 flex items-center justify-center text-[var(--bg-primary)] hover:bg-[var(--accent-gold)] transition-all duration-300"
+                aria-label={`Записаться к ${barber.name}`}
+              >
+                {BookingIcon}
+              </a>
+            </div>
+
+            <!-- Experience Badge -->
+            <div class="absolute top-4 left-4">
+              <span class="px-3 py-1.5 rounded-full bg-[var(--bg-primary)]/90 backdrop-blur-sm text-[var(--accent-gold)] text-xs font-bold uppercase tracking-wider border border-[var(--accent-gold)]/30">
+                {barber.experience} опыта
+              </span>
+            </div>
+          </div>
+
+          <!-- Info -->
+          <div class="p-6">
+            <h3 class="font-display font-bold text-xl text-[var(--fg-primary)] mb-1">{barber.name}</h3>
+            <p class="text-[var(--accent-gold)] text-sm font-medium mb-2">{barber.role}</p>
+            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">{barber.specialty}</p>
+
+            <!-- Rating -->
+            <div class="flex items-center gap-2 mb-4">
+              <div class="flex items-center gap-0.5">
+                {RatingIcon}
+                <span class="font-bold text-[var(--fg-primary)]">{barber.rating}</span>
+              </div>
+              <span class="text-[var(--fg-muted)] text-sm">({barber.reviews} отзывов)</span>
+            </div>
+
+            <!-- Bio -->
+            <p class="text-[var(--fg-muted)] text-sm leading-relaxed mb-4 line-clamp-3">{barber.bio}</p>
+
+            <!-- Book Button -->
+            <a
+              href="#booking"
+              class="btn btn-outline w-full text-center text-sm py-2.5 group-hover:bg-[var(--accent-gold)] group-hover:text-[var(--bg-primary)] transition-all duration-300"
+            >
+              Записаться к мастеру
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Team Stats -->
+    <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 animate-on-scroll" style="animation-delay: 500ms;">
+      {stats.map((stat, i) => (
+        <div class="text-center p-6 relative" key={stat.label}>
+          {i < 3 && (
+            <div class="absolute top-1/2 right-0 w-px h-12 bg-gradient-to-b from-transparent via-[var(--border-subtle)] to-transparent hidden md:block"></div>
+          )}
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-[var(--accent-gold)]/10 text-[var(--accent-gold)] mx-auto mb-4">
+            <StatIcon client:visible icon={stat.icon} />
+          </div>
+          <div class="font-display font-bold text-2xl sm:text-3xl text-[var(--fg-primary)] mb-1">{stat.value}</div>
+          <div class="text-sm text-[var(--fg-muted)]">{stat.label}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  // Intersection Observer for scroll animations
+  document.addEventListener('DOMContentLoaded', () => {
+    const animatedElements = document.querySelectorAll('.animate-on-scroll');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    animatedElements.forEach(el => observer.observe(el));
+  });
+
+  // GSAP Animations
+  if (typeof gsap !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Stagger cards animation
+    gsap.from('#barbers .card', {
+      y: 60,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.1,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '#barbers',
+        start: 'top 80%',
+        end: 'bottom 20%',
+        toggleActions: 'play none none reverse'
+      }
+    });
+
+    // Stats counter animation
+    gsap.from('#barbers .font-display.font-bold.text-2xl', {
+      textContent: 0,
+      duration: 2,
+      ease: 'power2.out',
+      snap: { textContent: 1 },
+      stagger: 0.1,
+      scrollTrigger: {
+        trigger: '#barbers .grid.grid-cols-2',
+        start: 'top 85%',
+        toggleActions: 'play none none reverse'
+      }
+    });
+  }
+</script>

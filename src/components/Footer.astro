@@ -1,0 +1,184 @@
+---
+interface Props {}
+---
+
+<footer class="relative border-t border-[var(--border-subtle)]" aria-labelledby="footer-title">
+  <!-- Background -->
+  <div class="absolute inset-0 bg-gradient-to-b from-[var(--bg-secondary)] to-[var(--bg-primary)]" aria-hidden="true"></div>
+  <div class="absolute inset-0 opacity-[0.03] pointer-events-none" aria-hidden="true" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22/%3E%3C/svg%3E');"></div>
+
+  <!-- Top Gold Line -->
+  <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[var(--accent-gold)] to-transparent" aria-hidden="true"></div>
+
+  <div class="container relative z-10 pt-12 pb-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+      <!-- Brand Column -->
+      <div class="lg:col-span-2 xl:col-span-2 animate-on-scroll">
+        <a href="/" class="flex items-center gap-3 mb-6" aria-label="PREMIUM BARBERSHOP - Главная">
+          <svg class="w-10 h-10 text-gradient-gold" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="footerLogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--accent-gold)"/>
+                <stop offset="50%" stop-color="var(--accent-gold-light)"/>
+                <stop offset="100%" stop-color="var(--accent-gold)"/>
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="45" stroke="url(#footerLogoGradient)" stroke-width="3"/>
+            <path d="M30 55 Q50 30 70 55" stroke="url(#footerLogoGradient)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M40 55 Q50 45 60 55" stroke="url(#footerLogoGradient)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="42" cy="48" r="3" fill="url(#footerLogoGradient)"/>
+            <circle cx="58" cy="48" r="3" fill="url(#footerLogoGradient)"/>
+          </svg>
+          <span class="font-display font-bold text-xl tracking-tight">PREMIUM<span class="text-gradient-gold">BARBER</span></span>
+        </a>
+        <p class="text-[var(--fg-secondary)] max-w-xs mb-6 leading-relaxed">
+          Премиум барбершоп в центре Кишинёва. Классические стрижки, бритьё опасной бритвой,
+          уход за бородой. Мастера с опытом 10+ лет.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="https://instagram.com/premiumbarber_md" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-[var(--bg-tertiary)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--fg-secondary)] hover:text-[var(--accent-gold)] hover:border-[var(--accent-gold)] transition-all duration-300" aria-label="Instagram">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" /></svg>
+          </a>
+          <a href="https://t.me/premiumbarber_md" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-[var(--bg-tertiary)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--fg-secondary)] hover:text-[var(--accent-gold)] hover:border-[var(--accent-gold)] transition-all duration-300" aria-label="Telegram">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 2A10 10 0 002 12c0 4.411 3.062 8.444 7.334 9.71.158.045.222.17.107.324l-.719 1.195a.525.525 0 00.182.58c.516.284 1.268.18 1.584-.225.21-.27.324-.808.225-1.13l-.648-1.955a2.729 2.729 0 01-.048-.808c0-.504.243-.832.477-.997.31-.219 1.761-1.168 2.438-1.374.168-.05.28-.204.324-.376.03-.118.048-.265.048-.443 0-.243-.164-.407-.324-.462-.304-.108-2.018-.748-2.687-1.584-.528-.66-.769-1.41-.769-2.227 0-1.113.82-2.167 1.945-2.418.126-.027.222-.118.25-.209.084-.262-.072-.49-.324-.49-.25 0-.463.26-.324.459.528.77 1.472 1.419 2.433 1.419.41 0 .812-.04.92-.065.125-.027.33-.01.39.178.074.234.03.445-.22.668-.22.196-.567.316-.825.4-.257.084-.515.05-.783-.108a8.874 8.874 0 01-.619-.943 10.007 10.007 0 00-1.073-1.167A9.991 9.991 0 0011.944 2z" /></svg>
+          </a>
+          <a href="https://wa.me/37360000000" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-[var(--bg-tertiary)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--fg-secondary)] hover:text-[var(--accent-gold)] hover:border-[var(--accent-gold)] transition-all duration-300" aria-label="WhatsApp">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.48-1.653-1.653-.173-.173-.347-.347-.52-.52-.173-.172-.347-.347-.52-.52-.173-.173-.347-.347-.52-.52-.173-.173-.347-.347-.52-.52-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.48-1.653-1.653-.173-.173-.347-.347-.52-.52-.173-.172-.347-.347-.52-.52-.173-.173-.347-.347-.52-.52-.173-.173-.347-.347-.52-.52-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.48-1.653-1.653-.173-.173-.347-.347-.52-.52-.173-.172-.347-.347-.52-.52-.173-.173-.347-.347-.52-.52" /></svg>
+          </a>
+          <a href="https://maps.app.goo.gl/premium-barbershop-md" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-[var(--bg-tertiary)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--fg-secondary)] hover:text-[var(--accent-gold)] hover:border-[var(--accent-gold)] transition-all duration-300" aria-label="Google Maps">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Navigation Columns -->
+      <nav class="animate-on-scroll" style="animation-delay: 100ms;" aria-label="Услуги">
+        <h3 class="font-display font-semibold text-[var(--fg-primary)] mb-4">Услуги</h3>
+        <ul class="space-y-3">
+          <li><a href="#services" class="text-[var(--fg-secondary)] hover:text-[var(--accent-gold)] transition-colors duration-300">Классическая стрижка</a></li>
+          <li><a href="#services" class="text-[var(--fg-secondary)] hover:text-[var(--accent-gold)] transition-colors duration-300">Уход за бородой</a></li>
+          <li><a href="#services" class="text-[var(--fg-secondary)] hover:text-[var(--accent-gold)] transition-colors duration-300">Классическое бритьё</a></li>
+          <li><a href="#services" class="text-[var(--fg-secondary)] hover:text-[var(--accent-gold)] transition-colors duration-300">Комплекс «Джентльмен»</a></li>
+          <li><a href="#services" class="text-[var(--fg-secondary)] hover:text-[var(--accent-gold)] transition-colors duration-300">Маскировка седины</a></li>
+          <li><a href="#services" class="text-[var(--fg-secondary)] hover:text-[var(--accent-gold)] transition-colors duration-300">Детская стрижка</a></li>
+        </ul>
+      </nav>
+
+      <nav class="animate-on-scroll" style="animation-delay: 200ms;" aria-label="Информация">
+        <h3 class="font-display font-semibold text-[var(--fg-primary)] mb-4">Информация</h3>
+        <ul class="space-y-3">
+          <li><a href="#about" class="text-[var(--fg-secondary)] hover:text-[var(--accent-gold)] transition-colors duration-300">О нас</a></li>
+          <li><a href="#barbers" class="text-[var(--fg-secondary)] hover:text-[var(--accent-gold)] transition-colors duration-300">Наши мастера</a></li>
+          <li><a href="#booking" class="text-[var(--fg-secondary)] hover:text-[var(--accent-gold)] transition-colors duration-300">Записаться онлайн</a></li>
+          <li><a href="#contact" class="text-[var(--fg-secondary)] hover:text-[var(--accent-gold)] transition-colors duration-300">Контакты</a></li>
+          <li><a href="#privacy" class="text-[var(--fg-secondary)] hover:text-[var(--accent-gold)] transition-colors duration-300">Политика конфиденциальности</a></li>
+        </ul>
+      </nav>
+
+      <div class="animate-on-scroll" style="animation-delay: 300ms;" aria-label="Контакты">
+        <h3 class="font-display font-semibold text-[var(--fg-primary)] mb-4">Контакты</h3>
+        <ul class="space-y-3 text-[var(--fg-secondary)]">
+          <li class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-[var(--accent-gold)] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+            <span>ул. Пушкина 42, Кишинёв</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-[var(--accent-gold)] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+            <a href="tel:+37360000000" class="hover:text-[var(--accent-gold)] transition-colors duration-300">+373 60 000 000</a>
+          </li>
+          <li class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-[var(--accent-gold)] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+            <a href="mailto:hello@premiumbarber.md" class="hover:text-[var(--accent-gold)] transition-colors duration-300">hello@premiumbarber.md</a>
+          </li>
+          <li class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-[var(--accent-gold)] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <span>Пн–Вс: 10:00 – 22:00</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="pt-8 border-t border-[var(--border-subtle)]">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-[var(--fg-muted)] text-sm">
+          © 2024 PREMIUM BARBERSHOP. Все права защищены.
+        </p>
+        <div class="flex items-center gap-6 text-sm text-[var(--fg-muted)]">
+          <a href="#privacy" class="hover:text-[var(--accent-gold)] transition-colors duration-300">Политика конфиденциальности</a>
+          <a href="#terms" class="hover:text-[var(--accent-gold)] transition-colors duration-300">Условия использования</a>
+          <span class="text-[var(--border-medium)]">|</span>
+          <span>Сделано с ❤️ для Кишинёва</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll to Top Button -->
+  <button
+    id="scroll-top"
+    class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-[var(--accent-gold)] text-[var(--bg-primary)] flex items-center justify-center shadow-lg opacity-0 pointer-events-none translate-y-4 transition-all duration-300 z-40"
+    aria-label="Прокрутить вверх"
+  >
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+</footer>
+
+<script>
+  // Scroll to top button
+  const scrollTopBtn = document.getElementById('scroll-top');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      scrollTopBtn?.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+      scrollTopBtn?.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+    } else {
+      scrollTopBtn?.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+      scrollTopBtn?.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+    }
+  }, { passive: true });
+
+  scrollTopBtn?.addEventListener('click', () => {
+    if (window.lenis) {
+      window.lenis.scrollTo(0, { duration: 1.5 });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+
+  // Intersection Observer for scroll animations
+  document.addEventListener('DOMContentLoaded', () => {
+    const animatedElements = document.querySelectorAll('.animate-on-scroll');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    animatedElements.forEach(el => observer.observe(el));
+  });
+
+  // GSAP Footer Animation
+  if (typeof gsap !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from('footer .grid > div', {
+      y: 30,
+      opacity: 0,
+      duration: 0.6,
+      stagger: 0.1,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: 'footer .grid',
+        start: 'top 85%',
+        toggleActions: 'play none none reverse'
+      }
+    });
+  }
+</script>

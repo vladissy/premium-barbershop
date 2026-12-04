@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0a0a0a"/>
+  <defs>
+    <linearGradient id="ogGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d4a50d" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#d4a50d" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#b3860a" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#ogGradient)"/>
+
+  <!-- Decorative elements -->
+  <circle cx="200" cy="150" r="100" stroke="#d4a50d" stroke-width="1" fill="none" opacity="0.2"/>
+  <circle cx="1000" cy="480" r="80" stroke="#d4a50d" stroke-width="1" fill="none" opacity="0.2"/>
+  <rect x="1000" y="480" width="60" height="60" transform="rotate(45 1030 510)" stroke="#d4a50d" stroke-width="1" fill="none" opacity="0.15"/>
+
+  <!-- Logo -->
+  <g transform="translate(600, 200)">
+    <circle cx="0" cy="0" r="60" stroke="url(#ogGradient)" stroke-width="4" fill="none"/>
+    <path d="M-40 0 Q0 -40 40 0" stroke="url(#ogGradient)" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M-20 0 Q0 -15 20 0" stroke="url(#ogGradient)" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <circle cx="-15" cy="-10" r="4" fill="url(#ogGradient)"/>
+    <circle cx="15" cy="-10" r="4" fill="url(#ogGradient)"/>
+  </g>
+
+  <!-- Title -->
+  <text x="600" y="350" text-anchor="middle" font-family="Georgia, serif" font-size="56" font-weight="bold" fill="#fafafa">PREMIUM BARBERSHOP</text>
+  <text x="600" y="410" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#d4a50d">Кишинёв</text>
+
+  <!-- Tagline -->
+  <text x="600" y="470" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" fill="#a3a3a3">Классические стрижки • Бритьё опасной бритвой • Уход за бородой</text>
+
+  <!-- CTA -->
+  <rect x="500" y="520" width="200" height="50" rx="25" fill="url(#ogGradient)"/>
+  <text x="600" y="553" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#0a0a0a">Записаться онлайн</text>
+</svg>
